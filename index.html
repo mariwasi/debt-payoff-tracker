@@ -593,6 +593,10 @@
         return "$" + n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
       }
       function round2(n) { return Math.round((+n || 0) * 100) / 100; }
+      function fmtApr(n) {
+        var r = round2(n);
+        return String(r);
+      }
       function money0(n) { return "$" + Math.round(+n || 0).toLocaleString("en-US"); }
       function monthName(date) { return date.toLocaleDateString("en-US", { month: "long", year: "numeric" }); }
       function addMonths(date, n) { var d = new Date(date.getFullYear(), date.getMonth() + n, 1); return d; }
@@ -642,8 +646,9 @@
                 if (typeof d.startBalance !== "number") d.startBalance = d.balance;
                 if (!d.dueDay) d.dueDay = 15;
                 d.name = String(d.name == null ? "Debt" : d.name);
-                d.balance = +d.balance || 0;
-                d.min = +d.min || 0;
+                d.balance = round2(+d.balance || 0);
+                d.startBalance = round2(+d.startBalance || 0);
+                d.min = round2(+d.min || 0);
                 d.apr = round2(d.apr);
               });
               if (!Array.isArray(parsed.payments)) parsed.payments = [];
@@ -659,7 +664,14 @@
         return demoData();
       }
       function save() {
-        state.debts.forEach(function (d) { d.apr = round2(d.apr); });
+        state.debts.forEach(function (d) {
+          d.apr = round2(d.apr);
+          d.balance = round2(d.balance);
+          d.min = round2(d.min);
+          if (typeof d.startBalance === "number") d.startBalance = round2(d.startBalance);
+        });
+        if (typeof state.extra === "number") state.extra = round2(state.extra);
+        if (typeof state.whatIf === "number") state.whatIf = Math.round(state.whatIf);
         try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) { /* storage full/blocked */ }
       }
 
@@ -787,7 +799,7 @@
             : "<strong>No debts yet.</strong> Add your first debt below to build your payoff plan.";
         } else {
           var target = orderDebts(active, state.method)[0];
-          $("targetNote").innerHTML = "Current target (" + (state.method === "snowball" ? "Snowball — smallest balance first" : "Avalanche — highest rate first") + "): <strong>" + esc(target.name) + "</strong> — " + money(target.balance) + " left at " + target.apr + "% APR. Every spare dollar goes here after minimums.";
+          $("targetNote").innerHTML = "Current target (" + (state.method === "snowball" ? "Snowball — smallest balance first" : "Avalanche — highest rate first") + "): <strong>" + esc(target.name) + "</strong> — " + money(target.balance) + " left at " + fmtApr(target.apr) + "% APR. Every spare dollar goes here after minimums.";
         }
         var celebrate = $("celebrate");
         if (state.debts.length && !active.length) {
@@ -833,7 +845,7 @@
             '<div><div class="debt-name">' + esc(d.name) +
             (paidOff ? ' <span class="pill done">Paid off</span>' : (target ? ' <span class="pill coral">Current target</span>' : "")) +
             '</div>' +
-            '<div class="debt-meta"><span>' + d.apr + '% APR</span><span>Min ' + money(d.min) + '/mo</span><span>Due on the ' + ordinal(d.dueDay) + '</span><span>' + donePct + '% paid</span></div>' +
+            '<div class="debt-meta"><span>' + fmtApr(d.apr) + '% APR</span><span>Min ' + money(d.min) + '/mo</span><span>Due on the ' + ordinal(d.dueDay) + '</span><span>' + donePct + '% paid</span></div>' +
             '<div class="mini-bar"><div style="width:' + donePct + '%"></div></div></div>' +
             '<div><div class="debt-bal">' + money(d.balance) + '</div>' +
             '<div class="debt-actions" style="justify-content:flex-end;margin-top:6px">' +
@@ -902,7 +914,7 @@
         $(prefix + "First").textContent = sim.firstPayoffName ? sim.firstPayoffName + " (month " + sim.firstPayoffMonth + ")" : "—";
         var active = state.debts.filter(function (d) { return d.balance > 0.005; });
         $(prefix + "Order").innerHTML = orderDebts(active, method).map(function (d) {
-          return "<li><strong>" + esc(d.name) + "</strong> — " + money(d.balance) + (method === "avalanche" ? " at " + d.apr + "% APR" : "") + "</li>";
+          return "<li><strong>" + esc(d.name) + "</strong> — " + money(d.balance) + (method === "avalanche" ? " at " + fmtApr(d.apr) + "% APR" : "") + "</li>";
         }).join("");
       }
       function renderComparison() {
@@ -1108,7 +1120,7 @@
         var totalNow = state.debts.reduce(function (s, d) { return s + Math.max(0, d.balance); }, 0);
         var totalMin = state.debts.filter(function (d) { return d.balance > 0.005; }).reduce(function (s, d) { return s + d.min; }, 0);
         var rows = state.debts.map(function (d) {
-          return "<tr><td>" + esc(d.name) + '</td><td style="text-align:right">' + money(d.balance) + '</td><td style="text-align:right">' + d.apr + '%</td><td style="text-align:right">' + money(d.min) + '</td><td style="text-align:right">' + ordinal(d.dueDay) + " of the month</td></tr>";
+          return "<tr><td>" + esc(d.name) + '</td><td style="text-align:right">' + money(d.balance) + '</td><td style="text-align:right">' + fmtApr(d.apr) + '%</td><td style="text-align:right">' + money(d.min) + '</td><td style="text-align:right">' + ordinal(d.dueDay) + " of the month</td></tr>";
         }).join("");
         var planRows = sim.feasible ? sim.schedule.map(function (r) {
           return "<tr><td>" + r.month + "</td><td>" + monthName(addMonths(new Date(), r.month)) + '</td><td style="text-align:right">' + money(r.payment) + '</td><td style="text-align:right">' + money(r.interest) + '</td><td style="text-align:right">' + money(r.balance) + "</td><td>" + (r.paidOff.length ? esc(r.paidOff.join(", ")) + " paid off" : "") + "</td></tr>";
@@ -1153,7 +1165,9 @@
           return;
         }
         errBox.hidden = true; errBox.innerHTML = "";
+        balance = round2(balance);
         apr = round2(apr);
+        min = round2(min);
         if (editingId) {
           var d = state.debts.find(function (x) { return x.id === editingId; });
           if (d) {
@@ -1168,6 +1182,17 @@
         save(); render();
       });
       $("dfCancel").addEventListener("click", cancelEdit);
+
+      /* Snap money/APR fields to exact cents when the user leaves them, so a
+         stepped or typed value can never sit in the field as a long float. */
+      [["dfBalance"], ["dfApr"], ["dfMin"]].forEach(function (pair) {
+        var el = $(pair[0]);
+        el.addEventListener("change", function () {
+          if (el.value === "") return;
+          var v = parseFloat(el.value);
+          if (!isNaN(v)) el.value = round2(v);
+        });
+      });
 
       $("extraInput").addEventListener("change", function () {
         var v = parseFloat($("extraInput").value);
@@ -1204,8 +1229,16 @@
         toast("Payoff plan downloaded as CSV.");
       });
 
-      $("whatifRange").addEventListener("input", function () { whatIfAmount = Math.max(0, +$("whatifRange").value || 0); state.whatIf = whatIfAmount; save(); $("whatifInput").value = whatIfAmount; renderWhatIf(); });
-      $("whatifInput").addEventListener("input", function () { whatIfAmount = Math.max(0, +$("whatifInput").value || 0); state.whatIf = whatIfAmount; save(); renderWhatIf(); });
+      function setWhatIf(v) {
+        whatIfAmount = Math.max(0, v || 0);
+        state.whatIf = whatIfAmount;
+        save();
+        renderWhatIf();
+      }
+      $("whatifRange").addEventListener("input", function () { setWhatIf(+$("whatifRange").value); $("whatifInput").value = whatIfAmount; });
+      $("whatifRange").addEventListener("change", function () { setWhatIf(+$("whatifRange").value); $("whatifInput").value = whatIfAmount; });
+      $("whatifInput").addEventListener("input", function () { setWhatIf(+$("whatifInput").value); });
+      $("whatifInput").addEventListener("change", function () { setWhatIf(+$("whatifInput").value); $("whatifInput").value = whatIfAmount; });
 
       $("payForm").addEventListener("submit", function (ev) {
         ev.preventDefault();
@@ -1259,7 +1292,8 @@
             parsed.debts.forEach(function (d) {
               if (typeof d.startBalance !== "number") d.startBalance = d.balance;
               if (!d.dueDay) d.dueDay = 15;
-              d.balance = +d.balance || 0; d.apr = round2(d.apr); d.min = +d.min || 0;
+              d.balance = round2(+d.balance || 0); d.apr = round2(d.apr); d.min = round2(+d.min || 0);
+              if (typeof d.startBalance === "number") d.startBalance = round2(d.startBalance);
             });
             if (!Array.isArray(parsed.payments)) parsed.payments = [];
             if (typeof parsed.extra !== "number") parsed.extra = 0;
