@@ -592,6 +592,7 @@
         n = Math.round((+n || 0) * 100) / 100;
         return "$" + n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
       }
+      function round2(n) { return Math.round((+n || 0) * 100) / 100; }
       function money0(n) { return "$" + Math.round(+n || 0).toLocaleString("en-US"); }
       function monthName(date) { return date.toLocaleDateString("en-US", { month: "long", year: "numeric" }); }
       function addMonths(date, n) { var d = new Date(date.getFullYear(), date.getMonth() + n, 1); return d; }
@@ -602,10 +603,11 @@
           userName: "Jordan",
           extra: 150,
           method: "snowball",
+          whatIf: 50,
           debts: [
-            { id: uid() + "1", name: "Credit Card", balance: 4250, startBalance: 4250, apr: 24.99, min: 105, dueDay: 15 },
-            { id: uid() + "2", name: "Car Loan", balance: 8900, startBalance: 8900, apr: 7.2, min: 210, dueDay: 1 },
-            { id: uid() + "3", name: "Student Loan", balance: 12400, startBalance: 12400, apr: 5.5, min: 145, dueDay: 28 }
+            { id: uid() + "1", name: "Credit Card", balance: 4250, startBalance: 4250, apr: round2(24.99), min: 105, dueDay: 15 },
+            { id: uid() + "2", name: "Car Loan", balance: 8900, startBalance: 8900, apr: round2(7.2), min: 210, dueDay: 1 },
+            { id: uid() + "3", name: "Student Loan", balance: 12400, startBalance: 12400, apr: round2(5.5), min: 145, dueDay: 28 }
           ],
           payments: []
         };
@@ -642,10 +644,11 @@
                 d.name = String(d.name == null ? "Debt" : d.name);
                 d.balance = +d.balance || 0;
                 d.min = +d.min || 0;
-                d.apr = Math.round((+d.apr || 0) * 100) / 100;
+                d.apr = round2(d.apr);
               });
               if (!Array.isArray(parsed.payments)) parsed.payments = [];
               if (typeof parsed.extra !== "number") parsed.extra = 0;
+              if (typeof parsed.whatIf !== "number" || isNaN(parsed.whatIf) || parsed.whatIf < 0) parsed.whatIf = 50;
               if (parsed.method !== "avalanche") parsed.method = "snowball";
               if (!parsed.userName) parsed.userName = "Friend";
               return parsed;
@@ -656,6 +659,7 @@
         return demoData();
       }
       function save() {
+        state.debts.forEach(function (d) { d.apr = round2(d.apr); });
         try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) { /* storage full/blocked */ }
       }
 
@@ -872,7 +876,7 @@
         $("dfId").value = id;
         $("dfName").value = d.name;
         $("dfBalance").value = d.balance;
-        $("dfApr").value = Math.round((+d.apr || 0) * 100) / 100;
+        $("dfApr").value = round2(d.apr);
         $("dfMin").value = d.min;
         $("dfDue").value = d.dueDay;
         $("debtFormTitle").textContent = "Edit debt — " + d.name;
@@ -1013,7 +1017,7 @@
           '<p class="sub" style="margin:6px 0 0">Starts at ' + money(startBal) + " and reaches $0 in " + monthName(addMonths(new Date(), maxMonth)) + " on the " + (state.method === "snowball" ? "Snowball" : "Avalanche") + " plan.</p>";
       }
 
-      var whatIfAmount = 50;
+      var whatIfAmount = (typeof state.whatIf === "number" && !isNaN(state.whatIf) && state.whatIf >= 0) ? state.whatIf : 50;
       function renderWhatIf() {
         var add = Math.max(0, whatIfAmount || 0);
         $("whatifRange").value = Math.min(1000, add);
@@ -1149,7 +1153,7 @@
           return;
         }
         errBox.hidden = true; errBox.innerHTML = "";
-        apr = Math.round(apr * 100) / 100;
+        apr = round2(apr);
         if (editingId) {
           var d = state.debts.find(function (x) { return x.id === editingId; });
           if (d) {
@@ -1200,8 +1204,8 @@
         toast("Payoff plan downloaded as CSV.");
       });
 
-      $("whatifRange").addEventListener("input", function () { whatIfAmount = Math.max(0, +$("whatifRange").value || 0); $("whatifInput").value = whatIfAmount; renderWhatIf(); });
-      $("whatifInput").addEventListener("input", function () { whatIfAmount = Math.max(0, +$("whatifInput").value || 0); renderWhatIf(); });
+      $("whatifRange").addEventListener("input", function () { whatIfAmount = Math.max(0, +$("whatifRange").value || 0); state.whatIf = whatIfAmount; save(); $("whatifInput").value = whatIfAmount; renderWhatIf(); });
+      $("whatifInput").addEventListener("input", function () { whatIfAmount = Math.max(0, +$("whatifInput").value || 0); state.whatIf = whatIfAmount; save(); renderWhatIf(); });
 
       $("payForm").addEventListener("submit", function (ev) {
         ev.preventDefault();
@@ -1255,13 +1259,14 @@
             parsed.debts.forEach(function (d) {
               if (typeof d.startBalance !== "number") d.startBalance = d.balance;
               if (!d.dueDay) d.dueDay = 15;
-              d.balance = +d.balance || 0; d.apr = Math.round((+d.apr || 0) * 100) / 100; d.min = +d.min || 0;
+              d.balance = +d.balance || 0; d.apr = round2(d.apr); d.min = +d.min || 0;
             });
             if (!Array.isArray(parsed.payments)) parsed.payments = [];
             if (typeof parsed.extra !== "number") parsed.extra = 0;
+            if (typeof parsed.whatIf !== "number" || isNaN(parsed.whatIf) || parsed.whatIf < 0) parsed.whatIf = 50;
             if (parsed.method !== "avalanche") parsed.method = "snowball";
             if (!parsed.userName) parsed.userName = "Friend";
-            state = parsed; cancelEdit(); save(); render();
+            state = parsed; whatIfAmount = state.whatIf; cancelEdit(); save(); render();
             $("backupMsg").textContent = "Backup restored — your plan is back.";
             toast("Backup restored.");
           } catch (e) {
@@ -1284,7 +1289,7 @@
         }
         clearTimeout(demoTimer); demoArmed = false;
         btn.textContent = "Restore demo data"; btn.classList.remove("armed");
-        state = demoData(); cancelEdit(); save(); render();
+        state = demoData(); whatIfAmount = state.whatIf; cancelEdit(); save(); render();
         $("backupMsg").textContent = "Demo data restored (Jordan's three debts).";
         toast("Demo data restored.");
       });
