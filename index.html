@@ -24,25 +24,89 @@
         --field: #FFFDF8;
         --shadow: 0 2px 10px rgba(84, 62, 20, 0.07), 0 10px 28px rgba(84, 62, 20, 0.05);
         --radius: 18px;
+        color-scheme: light;
       }
-      @media (prefers-color-scheme: dark) {
-        :root {
-          --bg: #1B2321;
-          --card: #26302D;
-          --ink: #F3EEE2;
-          --muted: #A9B8B1;
-          --teal: #2FBFA9;
-          --teal-dark: #5FD3C0;
-          --teal-soft: #1E3B36;
-          --coral: #FF8A76;
-          --coral-dark: #FFA08E;
-          --coral-soft: #45302B;
-          --gold: #F2B544;
-          --gold-soft: #403A24;
-          --line: #3B4943;
-          --field: #1F2926;
-          --shadow: 0 2px 10px rgba(0,0,0,0.35), 0 10px 28px rgba(0,0,0,0.25);
-        }
+      html[data-theme="dark"] {
+        --bg: #1B2321;
+        --card: #26302D;
+        --ink: #F3EEE2;
+        --muted: #A9B8B1;
+        --teal: #2FBFA9;
+        --teal-dark: #5FD3C0;
+        --teal-soft: #1E3B36;
+        --coral: #FF8A76;
+        --coral-dark: #FFA08E;
+        --coral-soft: #45302B;
+        --gold: #F2B544;
+        --gold-soft: #403A24;
+        --line: #3B4943;
+        --field: #1F2926;
+        --shadow: 0 2px 10px rgba(0,0,0,0.35), 0 10px 28px rgba(0,0,0,0.25);
+        color-scheme: dark;
+      }
+      html[data-theme="forest"] {
+        --bg: #EEF4EA;
+        --card: #FFFFFF;
+        --ink: #203628;
+        --muted: #61755F;
+        --teal: #2F7D4F;
+        --teal-dark: #1E5C38;
+        --teal-soft: #DFEDDD;
+        --coral: #DE6B4A;
+        --coral-dark: #C25334;
+        --coral-soft: #FAE6DC;
+        --gold: #D9A62E;
+        --gold-soft: #F6ECD0;
+        --line: #D9E4D2;
+        --field: #F8FBF5;
+      }
+      html[data-theme="navy"] {
+        --bg: #EBEFF6;
+        --card: #FFFFFF;
+        --ink: #1D2A3D;
+        --muted: #5E6D82;
+        --teal: #2B5EA7;
+        --teal-dark: #1D4479;
+        --teal-soft: #DCE7F5;
+        --coral: #E2704E;
+        --coral-dark: #C4532F;
+        --coral-soft: #FAE7DE;
+        --gold: #DFA92C;
+        --gold-soft: #F7EECD;
+        --line: #D3DCE8;
+        --field: #F7FAFD;
+      }
+      html[data-theme="rose"] {
+        --bg: #FAEFF1;
+        --card: #FFFFFF;
+        --ink: #3B2530;
+        --muted: #7C5F6C;
+        --teal: #C24B6D;
+        --teal-dark: #993552;
+        --teal-soft: #F8DEE6;
+        --coral: #DE7048;
+        --coral-dark: #C25330;
+        --coral-soft: #FAE7DC;
+        --gold: #D9A62E;
+        --gold-soft: #F6ECD0;
+        --line: #EFD6DC;
+        --field: #FFF9FA;
+      }
+      html[data-theme="slate"] {
+        --bg: #ECEEF0;
+        --card: #FFFFFF;
+        --ink: #25303A;
+        --muted: #626F7B;
+        --teal: #50657A;
+        --teal-dark: #3A4C5E;
+        --teal-soft: #DEE5EB;
+        --coral: #D96C4F;
+        --coral-dark: #BC5439;
+        --coral-soft: #F8E4DC;
+        --gold: #D9A62E;
+        --gold-soft: #F6ECD4;
+        --line: #D7DDE2;
+        --field: #F7F9FA;
       }
       * { box-sizing: border-box; }
       html { -webkit-text-size-adjust: 100%; }
@@ -68,6 +132,7 @@
         margin-top: 16px; display: inline-flex; flex-wrap: wrap; gap: 6px 10px; align-items: baseline;
         background: var(--teal-soft); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px;
       }
+      .hero-date[hidden] { display: none; }
       .hero-date .big { font-size: 1.25rem; font-weight: 800; color: var(--teal-dark); }
       .hero-date .lbl { color: var(--muted); font-size: 0.9rem; }
 
@@ -105,7 +170,7 @@
       .pill { display: inline-block; font-size: 0.75rem; font-weight: 700; padding: 2px 9px; border-radius: 999px; background: var(--teal-soft); color: var(--teal-dark); }
       .pill.coral { background: var(--coral-soft); color: var(--coral-dark); }
       .pill.done { background: var(--teal); color: #fff; }
-      @media (prefers-color-scheme: dark) { .pill.done { color: #123; } }
+      html[data-theme="dark"] .pill.done { color: #123; }
 
       .btn { border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 10px; padding: 8px 14px; font-weight: 650; font-size: 0.92rem; }
       .btn:hover { border-color: var(--teal); }
@@ -141,7 +206,7 @@
       .method-card dt { color: var(--muted); }
       .method-card dd { margin: 0; font-weight: 700; text-align: right; }
       .win-badge { position: absolute; top: -11px; right: 14px; background: var(--teal); color: #fff; font-size: 0.75rem; font-weight: 800; padding: 3px 10px; border-radius: 999px; letter-spacing: 0.02em; }
-      @media (prefers-color-scheme: dark) { .win-badge { color: #123; } }
+      html[data-theme="dark"] .win-badge { color: #123; }
       .vs-verdict { margin-top: 16px; font-size: 1rem; background: var(--gold-soft); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
       .order-list { margin: 10px 0 0; padding-left: 20px; font-size: 0.92rem; color: var(--muted); }
       .order-list li { margin: 2px 0; }
@@ -153,7 +218,7 @@
       .seg { display: flex; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
       .seg button { flex: 1; border: none; background: var(--field); color: var(--muted); font-weight: 700; padding: 9px 10px; min-height: 2.5rem; }
       .seg button.active { background: var(--teal); color: #fff; }
-      @media (prefers-color-scheme: dark) { .seg button.active { color: #123; } }
+      html[data-theme="dark"] .seg button.active { color: #123; }
       .plan-summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 18px; }
       .chart-box { border: 1px solid var(--line); border-radius: 14px; padding: 14px; background: var(--field); margin-bottom: 18px; }
       .chart-box svg { width: 100%; height: auto; display: block; }
@@ -183,6 +248,23 @@
       .due-day .m { font-size: 0.6rem; font-weight: 700; letter-spacing: 0; }
       .empty { color: var(--muted); text-align: center; padding: 22px 10px; font-size: 0.95rem; }
 
+      /* ---------- Theme picker ---------- */
+      .theme-card { padding: 14px 22px; }
+      .theme-row { display: flex; align-items: center; gap: 14px 18px; flex-wrap: wrap; }
+      .theme-card h2 { font-size: 1.05rem; margin: 0; }
+      .theme-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+      .theme-btn { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line); background: var(--field); color: var(--ink); border-radius: 999px; padding: 7px 14px; font-weight: 650; font-size: 0.92rem; min-height: 2.25rem; cursor: pointer; }
+      .theme-btn .sw { width: 16px; height: 16px; border-radius: 50%; border: 1px solid rgba(0,0,0,0.18); flex: none; }
+      .theme-btn.active { border-color: var(--teal); box-shadow: 0 0 0 2px var(--teal-soft); }
+      .btn:focus-visible, .seg button:focus-visible, .theme-btn:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+
+      /* ---------- Minimums comparison & celebration ---------- */
+      .vs-strip { background: var(--gold-soft); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; font-size: 0.97rem; margin-bottom: 18px; line-height: 1.55; }
+      .celebrate { text-align: center; background: var(--teal-soft); border: 1px solid var(--teal); border-radius: 12px; padding: 20px 16px; margin-top: 14px; }
+      .celebrate-big { font-size: 1.35rem; font-weight: 800; color: var(--teal-dark); }
+      .celebrate p { margin: 6px 0 0; color: var(--ink); }
+      .due-row.soon { background: var(--coral-soft); border-bottom-color: transparent; border-radius: 12px; margin: 0 -10px; padding-left: 10px; padding-right: 10px; }
+
       footer { text-align: center; color: var(--muted); font-size: 0.88rem; padding: 8px 0 0; }
       footer .brand { font-weight: 800; color: var(--teal-dark); }
       .toast { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%) translateY(20px); background: var(--ink); color: var(--bg); padding: 11px 18px; border-radius: 999px; font-size: 0.92rem; font-weight: 650; opacity: 0; pointer-events: none; transition: opacity 0.25s, transform 0.25s; z-index: 50; max-width: 92vw; text-align: center; }
@@ -192,19 +274,23 @@
       #printView { display: none; }
       body.printing #appView { display: none; }
       body.printing #printView { display: block; }
-      .print-sheet { background: #fff; color: #1c1c1c; max-width: 820px; margin: 0 auto; border: 1px solid var(--line); border-radius: 10px; padding: 34px 38px; }
+      .print-sheet { background: var(--card); color: var(--ink); max-width: 820px; margin: 0 auto; border: 1px solid var(--line); border-radius: 10px; padding: 34px 38px; }
       .print-sheet h1 { font-size: 1.5rem; margin: 0 0 2px; }
-      .print-sheet h2 { font-size: 1.08rem; margin: 22px 0 8px; border-bottom: 2px solid #159A8C; padding-bottom: 4px; }
+      .print-sheet h2 { font-size: 1.08rem; margin: 22px 0 8px; border-bottom: 2px solid var(--teal); padding-bottom: 4px; }
       .print-sheet p { margin: 4px 0; font-size: 0.92rem; }
       .print-sheet table { font-size: 0.88rem; }
-      .print-sheet thead th { background: #E1F3EF; position: static; }
-      .print-sheet tbody td { border-top: 1px solid #ddd; }
+      .print-sheet thead th { background: var(--teal-soft); color: var(--teal-dark); position: static; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .print-sheet tbody td { border-top: 1px solid var(--line); }
       .print-actions { max-width: 820px; margin: 0 auto 16px; display: flex; gap: 10px; flex-wrap: wrap; }
       @media print {
         body { background: #fff; }
         body.printing #printView { display: block; }
         .print-actions, .no-print { display: none !important; }
-        .print-sheet { border: none; border-radius: 0; padding: 0; max-width: none; }
+        .print-sheet { border: none; border-radius: 0; padding: 0; max-width: none; background: #fff; color: #1c1c1c; }
+        .print-sheet thead th { background: #E1F3EF; color: #0C3B34; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        .print-sheet tbody td { border-top: 1px solid #ddd; }
+        .print-sheet tr { page-break-inside: avoid; }
+        .print-sheet thead { display: table-header-group; }
         .wrap { padding: 0; max-width: none; }
         @page { size: auto; margin: 16mm; }
       }
@@ -267,6 +353,21 @@
           </div>
         </header>
 
+        <!-- THEME -->
+        <section class="card theme-card" aria-labelledby="themeH">
+          <div class="theme-row">
+            <h2 id="themeH">Theme</h2>
+            <div class="theme-btns" role="group" aria-label="Colour theme">
+              <button type="button" class="theme-btn" data-theme-btn="pixelora"><span class="sw" style="background:#159A8C"></span>Pixelora</button>
+              <button type="button" class="theme-btn" data-theme-btn="dark"><span class="sw" style="background:#26302D"></span>Dark</button>
+              <button type="button" class="theme-btn" data-theme-btn="forest"><span class="sw" style="background:#2F7D4F"></span>Forest</button>
+              <button type="button" class="theme-btn" data-theme-btn="navy"><span class="sw" style="background:#2B5EA7"></span>Navy</button>
+              <button type="button" class="theme-btn" data-theme-btn="rose"><span class="sw" style="background:#C24B6D"></span>Rose</button>
+              <button type="button" class="theme-btn" data-theme-btn="slate"><span class="sw" style="background:#50657A"></span>Slate</button>
+            </div>
+          </div>
+        </section>
+
         <!-- PROGRESS -->
         <section class="card" aria-labelledby="progressH">
           <h2 id="progressH">Your progress</h2>
@@ -280,6 +381,7 @@
           <div class="bar" role="progressbar" aria-label="Share of total debt paid off" id="progressBarWrap"><div id="progressBar" style="width:0%"></div></div>
           <div class="bar-meta"><span id="progressPct">0% paid off</span><span id="progressLeft"></span></div>
           <div class="target-note" id="targetNote"></div>
+          <div id="celebrate" hidden></div>
           <div id="growWarnings"></div>
         </section>
 
@@ -290,7 +392,7 @@
           <div id="debtList"></div>
           <div class="add-box">
             <h3 id="debtFormTitle">Add a debt</h3>
-            <form id="debtForm">
+            <form id="debtForm" novalidate>
               <input type="hidden" id="dfId" />
               <div class="fields">
                 <div class="full">
@@ -314,6 +416,7 @@
                   <input type="number" id="dfDue" min="1" max="31" step="1" placeholder="15" required />
                 </div>
               </div>
+              <div class="warn" id="dfError" role="alert" hidden></div>
               <div class="form-actions">
                 <button type="submit" class="btn primary" id="dfSubmit">Add debt</button>
                 <button type="button" class="btn" id="dfCancel" hidden>Cancel edit</button>
@@ -375,6 +478,7 @@
             <div class="stat"><div class="v" id="planMonths">—</div><div class="k">Months to go</div></div>
             <div class="stat"><div class="v coral" id="planInterest">—</div><div class="k">Total interest you'll pay</div></div>
           </div>
+          <div class="vs-strip" id="minCompare" hidden></div>
           <div class="chart-box" id="chartBox"></div>
           <div class="table-scroll" id="planTableWrap">
             <table aria-label="Month by month payoff plan">
@@ -384,6 +488,7 @@
           </div>
           <div class="table-actions">
             <button type="button" class="btn primary" id="openPrint">View print plan</button>
+            <button type="button" class="btn" id="btnCsv">Download plan (CSV)</button>
           </div>
         </section>
 
@@ -413,7 +518,7 @@
           <section class="card" aria-labelledby="logH">
             <h2 id="logH">Payment log</h2>
             <p class="sub">Record a payment and the balance updates right away.</p>
-            <form id="payForm">
+            <form id="payForm" novalidate>
               <div class="fields">
                 <div class="full">
                   <label class="flabel" for="pfDebt">Debt</label>
@@ -428,6 +533,7 @@
                   <input type="date" id="pfDate" required />
                 </div>
               </div>
+              <div class="warn" id="pfError" role="alert" hidden></div>
               <div class="form-actions">
                 <button type="submit" class="btn primary">Record payment</button>
               </div>
@@ -466,8 +572,9 @@
       <!-- PRINT VIEW -->
       <div id="printView">
         <div class="print-actions no-print">
+          <button type="button" class="btn primary" id="printSheetBtn">Print / Save as PDF</button>
           <button type="button" class="btn" id="backFromPrint">← Back to tracker</button>
-          <button type="button" class="btn primary" id="doPrint">Print / Save as PDF</button>
+          <span class="sub" style="margin:0;align-self:center">To print this sheet or save it as a PDF, use your browser's Print command (Ctrl+P / ⌘P) while the sheet is open.</span>
         </div>
         <div class="print-sheet" id="printSheet"></div>
       </div>
@@ -504,6 +611,23 @@
         };
       }
 
+      /* ---------- Theme (own storage key, survives data restores) ---------- */
+      var THEME_KEY = "pixelora-debt-payoff-tracker-theme-v1";
+      var THEME_NAMES = ["pixelora", "dark", "forest", "navy", "rose", "slate"];
+      function applyTheme(name) {
+        document.documentElement.setAttribute("data-theme", name);
+        document.querySelectorAll("[data-theme-btn]").forEach(function (b) {
+          var on = b.getAttribute("data-theme-btn") === name;
+          b.classList.toggle("active", on);
+          b.setAttribute("aria-pressed", on ? "true" : "false");
+        });
+      }
+      var currentTheme = "pixelora";
+      try { currentTheme = localStorage.getItem(THEME_KEY) || "pixelora"; } catch (e) { /* storage blocked */ }
+      if (THEME_NAMES.indexOf(currentTheme) === -1) currentTheme = "pixelora";
+      applyTheme(currentTheme);
+
+      var loadFailed = false;
       var state = load();
       function load() {
         try {
@@ -511,15 +635,24 @@
           if (raw) {
             var parsed = JSON.parse(raw);
             if (parsed && Array.isArray(parsed.debts)) {
-              parsed.debts.forEach(function (d) { if (typeof d.startBalance !== "number") d.startBalance = d.balance; if (!d.dueDay) d.dueDay = 15; });
+              parsed.debts = parsed.debts.filter(function (d) { return d && typeof d === "object"; });
+              parsed.debts.forEach(function (d) {
+                if (typeof d.startBalance !== "number") d.startBalance = d.balance;
+                if (!d.dueDay) d.dueDay = 15;
+                d.name = String(d.name == null ? "Debt" : d.name);
+                d.balance = +d.balance || 0;
+                d.min = +d.min || 0;
+                d.apr = Math.round((+d.apr || 0) * 100) / 100;
+              });
               if (!Array.isArray(parsed.payments)) parsed.payments = [];
               if (typeof parsed.extra !== "number") parsed.extra = 0;
               if (parsed.method !== "avalanche") parsed.method = "snowball";
               if (!parsed.userName) parsed.userName = "Friend";
               return parsed;
             }
+            loadFailed = true;
           }
-        } catch (e) { /* fall through to demo */ }
+        } catch (e) { loadFailed = true; }
         return demoData();
       }
       function save() {
@@ -537,7 +670,7 @@
         return arr;
       }
 
-      function simulate(debts, extra, method) {
+      function simulate(debts, extra, method, minsOnly) {
         var ds = debts.filter(function (d) { return d.balance > 0.005; }).map(function (d) {
           return { id: d.id, name: d.name, balance: d.balance, apr: d.apr, min: d.min };
         });
@@ -561,6 +694,7 @@
               d.balance -= p; remaining -= p; paid += p;
             }
           });
+          if (minsOnly) remaining = 0;
           var ordered = orderDebts(ds.filter(function (d) { return d.balance > 0.005; }), method);
           for (var k = 0; k < ordered.length && remaining > 0.005; k++) {
             var t = ordered[k];
@@ -651,14 +785,33 @@
           var target = orderDebts(active, state.method)[0];
           $("targetNote").innerHTML = "Current target (" + (state.method === "snowball" ? "Snowball — smallest balance first" : "Avalanche — highest rate first") + "): <strong>" + esc(target.name) + "</strong> — " + money(target.balance) + " left at " + target.apr + "% APR. Every spare dollar goes here after minimums.";
         }
+        var celebrate = $("celebrate");
+        if (state.debts.length && !active.length) {
+          celebrate.hidden = false;
+          celebrate.innerHTML = '<div class="celebrate"><div class="celebrate-big">🎉 You are debt-free!</div><p>Every balance is paid off in full — no minimums, no interest, nothing hanging over you. If a new debt ever shows up, add it below and a fresh plan will be built for it.</p></div>';
+          $("targetNote").hidden = true;
+        } else {
+          celebrate.hidden = true;
+          celebrate.innerHTML = "";
+          $("targetNote").hidden = false;
+        }
         var grow = growingDebts();
+        var planSim = simulate(state.debts, state.extra, state.method);
         $("growWarnings").innerHTML = grow.map(function (d) {
           var mi = d.balance * (d.apr / 100) / 12;
-          return '<div class="warn" role="alert"><strong>Heads up:</strong> the minimum on <strong>' + esc(d.name) + "</strong> (" + money(d.min) + "/month) doesn't cover its monthly interest (" + money(mi) + "). This balance will keep growing unless the payment goes up.</div>";
+          var payoffMonth = null;
+          for (var ri = 0; ri < planSim.schedule.length; ri++) {
+            if (planSim.schedule[ri].paidOff.indexOf(d.name) !== -1) { payoffMonth = planSim.schedule[ri].month; break; }
+          }
+          if (payoffMonth !== null) {
+            return '<div class="warn" role="alert"><strong>Heads up:</strong> the minimum on <strong>' + esc(d.name) + "</strong> (" + money(d.min) + "/month) doesn't cover its monthly interest (" + money(mi) + ") — on minimum payments alone, this balance would keep growing. The good news: your current plan already sends extra payments to it and clears it in " + monthName(addMonths(new Date(), payoffMonth)) + " (month " + payoffMonth + "), so it won't grow while you stick to the plan.</div>";
+          }
+          return '<div class="warn" role="alert"><strong>Heads up:</strong> the minimum on <strong>' + esc(d.name) + "</strong> (" + money(d.min) + "/month) doesn't cover its monthly interest (" + money(mi) + "). On minimum payments alone, this balance will keep growing — and the current plan doesn't add enough extra to stop it. Raising its payment is what turns it around.</div>";
         }).join("");
       }
 
       var editingId = null;
+      var armedDeleteId = null, armedDeleteUntil = 0, armedDeleteTimer = null;
       function renderDebts() {
         var list = $("debtList");
         if (!state.debts.length) {
@@ -669,6 +822,7 @@
           var donePct = d.startBalance > 0 ? Math.min(100, Math.round(Math.max(0, d.startBalance - d.balance) / d.startBalance * 100)) : 100;
           var paidOff = d.balance <= 0.005;
           var target = false;
+          var delArmed = armedDeleteId === d.id && Date.now() < armedDeleteUntil;
           var active = state.debts.filter(function (x) { return x.balance > 0.005; });
           if (!paidOff && active.length) target = orderDebts(active, state.method)[0].id === d.id;
           return '<div class="debt-row">' +
@@ -680,7 +834,7 @@
             '<div><div class="debt-bal">' + money(d.balance) + '</div>' +
             '<div class="debt-actions" style="justify-content:flex-end;margin-top:6px">' +
             '<button type="button" class="btn small" data-edit="' + d.id + '">Edit</button>' +
-            '<button type="button" class="btn small" data-del="' + d.id + '">Delete</button>' +
+            '<button type="button" class="btn small' + (delArmed ? " armed" : "") + '" data-del="' + d.id + '">' + (delArmed ? "Tap again to delete" : "Delete") + "</button>" +
             "</div></div></div>";
         }).join("");
         list.querySelectorAll("[data-edit]").forEach(function (b) {
@@ -695,14 +849,20 @@
         return n + (s[(v - 20) % 10] || s[v] || s[0]);
       }
       function armDelete(btn, id) {
-        if (btn.dataset.armed === "1") {
+        if (armedDeleteId === id && Date.now() < armedDeleteUntil) {
+          armedDeleteId = null; armedDeleteUntil = 0;
+          clearTimeout(armedDeleteTimer);
           state.debts = state.debts.filter(function (d) { return d.id !== id; });
           state.payments = state.payments.filter(function (p) { return p.debtId !== id; });
           if (editingId === id) cancelEdit();
           save(); render(); toast("Debt deleted.");
         } else {
-          btn.dataset.armed = "1"; btn.textContent = "Tap again to delete"; btn.classList.add("armed");
-          setTimeout(function () { if (btn.isConnected) { btn.dataset.armed = ""; btn.textContent = "Delete"; btn.classList.remove("armed"); } }, 3500);
+          var hadOther = armedDeleteId && armedDeleteId !== id;
+          armedDeleteId = id; armedDeleteUntil = Date.now() + 10000;
+          clearTimeout(armedDeleteTimer);
+          armedDeleteTimer = setTimeout(function () { armedDeleteId = null; armedDeleteUntil = 0; render(); }, 10000);
+          if (hadOther) { render(); }
+          else { btn.textContent = "Tap again to delete"; btn.classList.add("armed"); }
         }
       }
       function startEdit(id) {
@@ -712,7 +872,7 @@
         $("dfId").value = id;
         $("dfName").value = d.name;
         $("dfBalance").value = d.balance;
-        $("dfApr").value = d.apr;
+        $("dfApr").value = Math.round((+d.apr || 0) * 100) / 100;
         $("dfMin").value = d.min;
         $("dfDue").value = d.dueDay;
         $("debtFormTitle").textContent = "Edit debt — " + d.name;
@@ -723,6 +883,7 @@
       }
       function cancelEdit() {
         editingId = null;
+        $("dfError").hidden = true; $("dfError").innerHTML = "";
         $("debtForm").reset();
         $("dfId").value = "";
         $("debtFormTitle").textContent = "Add a debt";
@@ -780,6 +941,27 @@
         $("planDate").textContent = sim.feasible ? (sim.months === 0 ? "Already debt-free" : monthName(addMonths(new Date(), sim.months))) : "Not at this pace";
         $("planMonths").textContent = sim.feasible ? sim.months : "—";
         $("planInterest").textContent = sim.feasible ? money(sim.totalInterest) : "—";
+        var minsSim = simulate(state.debts, 0, state.method, true);
+        var mc = $("minCompare");
+        if (!state.debts.some(function (d) { return d.balance > 0.005; })) {
+          mc.hidden = true; mc.innerHTML = "";
+        } else {
+          mc.hidden = false;
+          var planTxt = sim.feasible ? "<strong>" + sim.months + (sim.months === 1 ? " month" : " months") + "</strong> · " + money(sim.totalInterest) + " interest" : "never clears at the current payments";
+          var minsTxt = minsSim.feasible ? "<strong>" + minsSim.months + (minsSim.months === 1 ? " month" : " months") + "</strong> · " + money(minsSim.totalInterest) + " interest" : "never clears — on minimums alone, at least one balance grows faster than it is paid";
+          var saveTxt;
+          if (sim.feasible && minsSim.feasible) {
+            var mSaved = minsSim.months - sim.months, iSaved = minsSim.totalInterest - sim.totalInterest;
+            saveTxt = (mSaved > 0 || iSaved > 0.005)
+              ? "<strong>Your plan saves " + mSaved + (mSaved === 1 ? " month" : " months") + " and " + money(iSaved) + "</strong> compared with paying minimums only."
+              : "That matches minimums only — adding an extra payment above is what pulls the finish line closer.";
+          } else if (sim.feasible) {
+            saveTxt = "<strong>Minimums alone never clear these debts.</strong> Your plan is what gets you debt-free, by " + monthName(addMonths(new Date(), sim.months)) + ".";
+          } else {
+            saveTxt = "<strong>Neither route clears the debts yet</strong> — raise the extra payment or a minimum and both numbers will improve.";
+          }
+          mc.innerHTML = "Your plan: " + planTxt + "<br>Paying only minimums: " + minsTxt + "<br>" + saveTxt;
+        }
         renderChart(sim);
         var body = $("planBody");
         if (!sim.schedule.length) {
@@ -831,8 +1013,11 @@
           '<p class="sub" style="margin:6px 0 0">Starts at ' + money(startBal) + " and reaches $0 in " + monthName(addMonths(new Date(), maxMonth)) + " on the " + (state.method === "snowball" ? "Snowball" : "Avalanche") + " plan.</p>";
       }
 
+      var whatIfAmount = 50;
       function renderWhatIf() {
-        var add = Math.max(0, +$("whatifInput").value || 0);
+        var add = Math.max(0, whatIfAmount || 0);
+        $("whatifRange").value = Math.min(1000, add);
+        if (document.activeElement !== $("whatifInput")) $("whatifInput").value = add;
         $("whatifVal").textContent = money0(add);
         var base = simulate(state.debts, state.extra, state.method);
         var alt = simulate(state.debts, state.extra + add, state.method);
@@ -893,7 +1078,8 @@
       }
       function renderDues() {
         var list = $("dueList");
-        var active = state.debts.filter(function (d) { return d.balance > 0.005; }).slice().sort(function (a, b) { return a.dueDay - b.dueDay; });
+        var today = new Date(); today.setHours(0, 0, 0, 0);
+        var active = state.debts.filter(function (d) { return d.balance > 0.005; }).slice().sort(function (a, b) { return nextDue(a.dueDay) - nextDue(b.dueDay); });
         if (!active.length) {
           list.innerHTML = '<div class="empty">No upcoming minimums — nothing is due.</div>';
           $("dueTotal").textContent = "Total minimums per month: $0.00";
@@ -901,8 +1087,11 @@
         }
         list.innerHTML = active.map(function (d) {
           var nd = nextDue(d.dueDay);
-          return '<div class="due-row"><div style="display:flex;gap:12px;align-items:center"><div class="due-day"><div class="d">' + d.dueDay + '</div><div class="m">MONTHLY</div></div>' +
-            '<div><div class="log-main">' + esc(d.name) + '</div><div class="log-sub">Next due ' + nd.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" }) + '</div></div></div>' +
+          var daysUntil = Math.round((nd - today) / 86400000);
+          var soon = daysUntil <= 7;
+          var pill = soon ? ' <span class="pill coral">' + (daysUntil <= 0 ? "Due today" : (daysUntil === 1 ? "Due tomorrow" : "Due in " + daysUntil + " days")) + "</span>" : "";
+          return '<div class="due-row' + (soon ? " soon" : "") + '"><div style="display:flex;gap:12px;align-items:center"><div class="due-day"><div class="d">' + d.dueDay + '</div><div class="m">MONTHLY</div></div>' +
+            '<div><div class="log-main">' + esc(d.name) + pill + '</div><div class="log-sub">Next due ' + nd.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" }) + '</div></div></div>' +
             '<div class="log-amt">' + money(d.min) + "</div></div>";
         }).join("");
         var totalMin = active.reduce(function (s, d) { return s + d.min; }, 0);
@@ -934,7 +1123,7 @@
           '<table><thead><tr><th>Debt</th><th style="text-align:right">Balance</th><th style="text-align:right">APR</th><th style="text-align:right">Minimum</th><th style="text-align:right">Due</th></tr></thead><tbody>' + rows + "</tbody></table>" +
           "<h2>Month-by-month plan</h2>" +
           '<table><thead><tr><th>Month</th><th>Date</th><th style="text-align:right">Payment</th><th style="text-align:right">Interest</th><th style="text-align:right">Balance left</th><th>Milestone</th></tr></thead><tbody>' + planRows + "</tbody></table>" +
-          "<p style='margin-top:20px;color:#555'>For personal planning only — not financial advice. Made with the Debt Payoff Tracker by Pixelora.</p>";
+          "<p style='margin-top:20px;color:var(--muted)'>For personal planning only — not financial advice. Made with the Debt Payoff Tracker by Pixelora.</p>";
       }
 
       /* ---------- Events ---------- */
@@ -944,8 +1133,23 @@
         var balance = parseFloat($("dfBalance").value);
         var apr = parseFloat($("dfApr").value);
         var min = parseFloat($("dfMin").value);
-        var due = Math.min(31, Math.max(1, parseInt($("dfDue").value, 10) || 15));
-        if (!name || isNaN(balance) || isNaN(apr) || isNaN(min) || balance < 0 || apr < 0 || min < 0) { toast("Please fill in every field with a valid number."); return; }
+        var dueRaw = $("dfDue").value.trim();
+        var due = parseInt(dueRaw, 10);
+        var errors = [], firstBad = null;
+        if (!name) { errors.push("Give the debt a name."); firstBad = firstBad || $("dfName"); }
+        if (isNaN(balance) || balance <= 0) { errors.push("Balance must be more than $0."); firstBad = firstBad || $("dfBalance"); }
+        if (isNaN(apr) || apr < 0 || apr > 100) { errors.push("APR must be between 0% and 100%."); firstBad = firstBad || $("dfApr"); }
+        if (isNaN(min) || min < 0) { errors.push("Minimum payment can't be negative — enter $0 or more."); firstBad = firstBad || $("dfMin"); }
+        if (dueRaw === "" || isNaN(due) || due < 1 || due > 31) { errors.push("Due day must be a day of the month, from 1 to 31."); firstBad = firstBad || $("dfDue"); }
+        var errBox = $("dfError");
+        if (errors.length) {
+          errBox.innerHTML = "<strong>Please fix:</strong><br>" + errors.map(esc).join("<br>");
+          errBox.hidden = false;
+          if (firstBad) firstBad.focus();
+          return;
+        }
+        errBox.hidden = true; errBox.innerHTML = "";
+        apr = Math.round(apr * 100) / 100;
         if (editingId) {
           var d = state.debts.find(function (x) { return x.id === editingId; });
           if (d) {
@@ -969,11 +1173,35 @@
       $("segSnowball").addEventListener("click", function () { state.method = "snowball"; save(); render(); });
       $("segAvalanche").addEventListener("click", function () { state.method = "avalanche"; save(); render(); });
 
-      $("whatifRange").addEventListener("input", function () { $("whatifInput").value = $("whatifRange").value; renderWhatIf(); });
-      $("whatifInput").addEventListener("input", function () {
-        var v = Math.min(1000, Math.max(0, +$("whatifInput").value || 0));
-        $("whatifRange").value = v; renderWhatIf();
+      document.querySelectorAll("[data-theme-btn]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          currentTheme = b.getAttribute("data-theme-btn");
+          try { localStorage.setItem(THEME_KEY, currentTheme); } catch (e) { /* storage blocked */ }
+          applyTheme(currentTheme);
+          if (document.body.classList.contains("printing")) buildPrintSheet();
+          toast("Theme set to " + b.textContent.trim() + ".");
+        });
       });
+
+      $("btnCsv").addEventListener("click", function () {
+        var sim = simulate(state.debts, state.extra, state.method);
+        if (!sim.feasible || !sim.schedule.length) { toast("No working plan to export yet — adjust the payments until the plan reaches zero."); return; }
+        var lines = ["Month,Date,Payment,Interest,Balance Left,Milestone"];
+        sim.schedule.forEach(function (r) {
+          var mile = r.paidOff.length ? '"' + r.paidOff.join(", ").replace(/"/g, '""') + ' paid off"' : "";
+          lines.push([r.month, monthName(addMonths(new Date(), r.month)), r.payment.toFixed(2), r.interest.toFixed(2), r.balance.toFixed(2), mile].join(","));
+        });
+        var blob = new Blob([lines.join("\n")], { type: "text/csv" });
+        var a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "debt-payoff-plan.csv";
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+        toast("Payoff plan downloaded as CSV.");
+      });
+
+      $("whatifRange").addEventListener("input", function () { whatIfAmount = Math.max(0, +$("whatifRange").value || 0); $("whatifInput").value = whatIfAmount; renderWhatIf(); });
+      $("whatifInput").addEventListener("input", function () { whatIfAmount = Math.max(0, +$("whatifInput").value || 0); renderWhatIf(); });
 
       $("payForm").addEventListener("submit", function (ev) {
         ev.preventDefault();
@@ -981,7 +1209,16 @@
         var amt = parseFloat($("pfAmount").value);
         var date = $("pfDate").value;
         var d = state.debts.find(function (x) { return x.id === id; });
-        if (!d || isNaN(amt) || amt <= 0 || !date) { toast("Pick a debt and enter a payment amount."); return; }
+        var pErr = $("pfError"), pErrors = [];
+        if (!d) pErrors.push("Pick a debt to pay.");
+        if (isNaN(amt) || amt <= 0) pErrors.push("Enter a payment amount above $0.");
+        if (!date) pErrors.push("Pick the payment date.");
+        if (pErrors.length) {
+          pErr.innerHTML = "<strong>Please fix:</strong><br>" + pErrors.map(esc).join("<br>");
+          pErr.hidden = false;
+          return;
+        }
+        pErr.hidden = true; pErr.innerHTML = "";
         var applied = Math.min(amt, d.balance);
         d.balance = Math.round((d.balance - applied) * 100) / 100;
         state.payments.push({ id: uid(), debtId: id, amount: applied, date: date });
@@ -995,8 +1232,8 @@
         document.body.classList.add("printing");
         window.scrollTo(0, 0);
       });
+      $("printSheetBtn").addEventListener("click", function () { window.print(); });
       $("backFromPrint").addEventListener("click", function () { document.body.classList.remove("printing"); });
-      $("doPrint").addEventListener("click", function () { window.print(); });
 
       $("btnBackup").addEventListener("click", function () {
         var blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
@@ -1018,7 +1255,7 @@
             parsed.debts.forEach(function (d) {
               if (typeof d.startBalance !== "number") d.startBalance = d.balance;
               if (!d.dueDay) d.dueDay = 15;
-              d.balance = +d.balance || 0; d.apr = +d.apr || 0; d.min = +d.min || 0;
+              d.balance = +d.balance || 0; d.apr = Math.round((+d.apr || 0) * 100) / 100; d.min = +d.min || 0;
             });
             if (!Array.isArray(parsed.payments)) parsed.payments = [];
             if (typeof parsed.extra !== "number") parsed.extra = 0;
@@ -1042,7 +1279,7 @@
           btn.textContent = "Tap again to confirm — this replaces your current data";
           btn.classList.add("armed");
           clearTimeout(demoTimer);
-          demoTimer = setTimeout(function () { demoArmed = false; btn.textContent = "Restore demo data"; btn.classList.remove("armed"); }, 4000);
+          demoTimer = setTimeout(function () { demoArmed = false; btn.textContent = "Restore demo data"; btn.classList.remove("armed"); }, 10000);
           return;
         }
         clearTimeout(demoTimer); demoArmed = false;
@@ -1054,6 +1291,10 @@
 
       save();
       render();
+      if (loadFailed) {
+        $("backupMsg").textContent = "Your saved data couldn't be read, so the demo plan was loaded instead. If you have a backup file, you can restore it here.";
+        toast("Saved data couldn't be read — demo plan loaded.");
+      }
     </script>
   </body>
 </html>
